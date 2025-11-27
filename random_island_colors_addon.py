@@ -81,25 +81,26 @@ class OBJECT_OT_random_island_colors(bpy.types.Operator):
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
-        obj = context.active_object
 
-        if not obj or obj.type != "MESH":
-            self.report({"ERROR"}, "Select a mesh object.")
-            return {"CANCELLED"}
+        for obj in bpy.context.selected_objects:
 
-        mesh = obj.data
+            if not obj or obj.type != "MESH":
+                self.report({"ERROR"}, "Select a mesh object.")
+                return {"CANCELLED"}
 
-        if "IslandColors" not in mesh.color_attributes:
-            mesh.color_attributes.new(
-                name="IslandColors",
-                type='BYTE_COLOR',
-                domain='CORNER'
-            )
+            mesh = obj.data
 
-        color_attr = mesh.color_attributes["IslandColors"]
+            if "IslandColors" not in mesh.color_attributes:
+                mesh.color_attributes.new(
+                    name="IslandColors",
+                    type='BYTE_COLOR',
+                    domain='CORNER'
+                )
 
-        color_mesh_islands(obj, color_attr)
-        mesh.update()
+            color_attr = mesh.color_attributes["IslandColors"]
+
+            color_mesh_islands(obj, color_attr)
+            mesh.update()
 
         return {"FINISHED"}
 
