@@ -15,7 +15,11 @@ Perfect for automating texturing workflow - automatically paint vertex colors be
 - supports multiple meshes at once
 
 
+### Single mesh
 ![demo of addon](/demo.gif)
+
+### Multiple meshes
+![demo of addon](/demo_multiselect.gif)
 
 # Installation
 
