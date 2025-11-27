@@ -2,7 +2,7 @@
 
 Blender: 4.0+
 
-**Random Island Colors** is a Blender add-on that automatically assigns random colors to each **connected face island** of a mesh.
+**Random Island Colors** is a Blender add-on that automatically assigns random colors to each **connected face island** of selected meshes.
 
 Perfect for automating texturing workflow - automatically paint vertex colors before importing mesh to Substance for example.
 
@@ -12,6 +12,7 @@ Perfect for automating texturing workflow - automatically paint vertex colors be
 - uses a per-loop color attribute ("IslandColors" by default)
 - fully undoable with Blender’s undo system
 - single click, instant painting
+- supports multiple meshes at once
 
 
 ![demo of addon](/demo.gif)
@@ -26,7 +27,7 @@ Perfect for automating texturing workflow - automatically paint vertex colors be
 
 # Usage
 
-1. Select your mesh
+1. Select your mesh or multiple meshes
 2. Click "Random Island Colors" button in sidebar addon panel
 3. Done
     - tip: remember to select generated color attribute to see colors
